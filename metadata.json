@@ -1,0 +1,6 @@
+{
+  "name": "STHC Academy",
+  "description": "Nền tảng học trực tuyến chất lượng cao của Trường Trung cấp Du lịch & Khách sạn Saigontourist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
