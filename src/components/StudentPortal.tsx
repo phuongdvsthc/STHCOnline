@@ -260,27 +260,27 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
 
             {/* Slide Details Content */}
             <div className="p-6 sm:p-8 min-h-[250px] space-y-6">
-              <h4 className="font-sans font-extrabold text-lg text-[#003a5a] flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#E11D48] animate-ping"></span>
+              <h4 className="font-sans font-extrabold text-xl text-[#003a5a] flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#E11D48] animate-ping"></span>
                 <span>{selectedCourse.modules[activeLessonIndex]?.title}</span>
               </h4>
 
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-700 text-base leading-relaxed">
                 {selectedCourse.modules[activeLessonIndex]?.description}
               </p>
 
               {/* Step By Step Guidelines list */}
-              <div className="space-y-3 bg-gray-50 p-5 rounded-2xl border border-gray-100">
-                <p className="text-xs font-bold text-[#7a5900] uppercase tracking-wider">Lý thuyết trọng tâm &amp; Kỹ năng thực hành:</p>
-                <div className="space-y-3">
+              <div className="space-y-4 bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                <p className="text-sm font-bold text-[#7a5900] uppercase tracking-wider">Lý thuyết trọng tâm &amp; Kỹ năng thực hành:</p>
+                <div className="space-y-4">
                   {selectedCourse.modules[activeLessonIndex]?.lessons.map((lesson, idx) => (
                     <div key={idx} className="flex gap-3">
-                      <span className="h-6 w-6 rounded-full bg-[#003a5a] text-white flex items-center justify-center text-[10px] font-mono font-extrabold shrink-0 mt-0.5">
+                      <span className="h-7 w-7 rounded-full bg-[#003a5a] text-white flex items-center justify-center text-xs font-mono font-extrabold shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
                       <div>
-                        <h5 className="text-xs font-bold text-gray-800">{lesson}</h5>
-                        <p className="text-[11px] text-gray-500 leading-normal mt-0.5">
+                        <h5 className="text-sm font-bold text-gray-900">{lesson}</h5>
+                        <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mt-0.5">
                           Rèn luyện đúng kỹ thuật chuẩn ngành Hospitality, ghi nhớ từng bước trong quy trình vận hành và ứng xử niềm nở với khách hàng.
                         </p>
                       </div>
@@ -295,16 +295,16 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
           <div className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-md space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
               <div className="space-y-1">
-                <span className="bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                <span className="bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                   Thực hành trực quan
                 </span>
-                <h3 className="font-sans font-extrabold text-base sm:text-lg text-[#003a5a] flex items-center gap-2">
+                <h3 className="font-sans font-extrabold text-lg sm:text-xl text-[#003a5a] flex items-center gap-2">
                   <span>Video Demo Học Thử &amp; Thực Hành</span>
                 </h3>
               </div>
-              <span className="text-xs font-semibold text-gray-400">Độ phân giải HD</span>
+              <span className="text-sm font-semibold text-gray-400">Độ phân giải HD</span>
             </div>
-            <p className="text-gray-500 text-xs leading-relaxed">
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
               Hãy theo dõi video thực hành mẫu chuẩn VTOS dưới đây để nắm rõ các thao tác nghiệp vụ trực quan sinh động từ các giảng viên chuyên gia của STHC.
             </p>
             <div className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-md border border-gray-100 bg-black">
@@ -349,12 +349,12 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
                 const isCorrect = answerSelected === quiz.correctAnswerIndex;
 
                 return (
-                  <div key={quiz.id} className="p-5 bg-gray-50/60 rounded-2xl border border-gray-100 space-y-4">
+                  <div key={quiz.id} className="p-6 bg-gray-50/60 rounded-2xl border border-gray-100 space-y-4">
                     <div className="flex gap-2.5 items-start">
-                      <span className="text-xs bg-slate-200 text-slate-800 font-bold px-2.5 py-0.5 rounded-full mt-0.5">
+                      <span className="text-xs bg-slate-200 text-slate-800 font-bold px-2.5 py-1 rounded-full mt-0.5">
                         Câu {qIdx + 1}
                       </span>
-                      <p className="text-xs font-bold text-gray-800 leading-relaxed">{quiz.question}</p>
+                      <p className="text-sm sm:text-base font-extrabold text-gray-900 leading-relaxed">{quiz.question}</p>
                     </div>
 
                     {/* Radio Options Grid */}
@@ -364,13 +364,13 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
                         const isCorrectOption = quiz.correctAnswerIndex === optIdx;
 
                         let optionStyle = "bg-white border-gray-200 text-gray-700 hover:bg-gray-100";
-                        if (isSelected) optionStyle = "bg-amber-50 border-[#7a5900] text-[#7a5900] font-semibold";
+                        if (isSelected) optionStyle = "bg-amber-50 border-[#7a5900] text-[#7a5900] font-bold";
                         
                         if (submitted) {
                           if (isCorrectOption) {
-                            optionStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 font-semibold";
+                            optionStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 font-bold";
                           } else if (isSelected && !isCorrectOption) {
-                            optionStyle = "bg-red-50 border-red-500 text-red-800 line-through";
+                            optionStyle = "bg-red-50 border-red-500 text-red-800 line-through font-medium";
                           } else {
                             optionStyle = "bg-white border-gray-100 text-gray-400 opacity-60";
                           }
@@ -381,12 +381,12 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
                             key={optIdx}
                             disabled={submitted}
                             onClick={() => handleSelectAnswer(quiz.id, optIdx)}
-                            className={`w-full text-left p-3.5 rounded-xl text-xs border transition duration-200 flex items-start gap-2.5 cursor-pointer disabled:cursor-not-allowed ${optionStyle}`}
+                            className={`w-full text-left p-4 rounded-xl text-xs sm:text-sm border transition duration-200 flex items-start gap-2.5 cursor-pointer disabled:cursor-not-allowed ${optionStyle}`}
                           >
-                            <span className="h-5 w-5 rounded-full bg-gray-100 border border-gray-300 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="h-6 w-6 rounded-full bg-gray-100 border border-gray-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                               {String.fromCharCode(65 + optIdx)}
                             </span>
-                            <span>{opt}</span>
+                            <span className="leading-relaxed">{opt}</span>
                           </button>
                         );
                       })}
@@ -397,7 +397,7 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
                       <button
                         onClick={() => handleQuizSubmit(quiz.id)}
                         disabled={answerSelected === undefined}
-                        className="bg-[#003a5a] text-white font-bold text-xs py-2 px-5 rounded-lg hover:bg-slate-800 disabled:opacity-40 cursor-pointer transition flex items-center gap-1.5"
+                        className="bg-[#003a5a] text-white font-bold text-xs sm:text-sm py-2.5 px-6 rounded-xl hover:bg-slate-800 disabled:opacity-40 cursor-pointer transition flex items-center gap-1.5"
                       >
                         <span>Kiểm tra đáp án</span>
                       </button>
@@ -405,19 +405,19 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
 
                     {/* Feedback explanations */}
                     {submitted && (
-                      <div className={`p-4 rounded-xl border flex gap-3 text-xs leading-relaxed animate-fadeIn ${
+                      <div className={`p-5 rounded-2xl border flex gap-3 text-sm leading-relaxed animate-fadeIn ${
                         isCorrect
                           ? "bg-emerald-50 border-emerald-200 text-emerald-800"
                           : "bg-red-50 border-red-200 text-red-800"
                       }`}>
                         {isCorrect ? (
-                          <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-5.5 w-5.5 text-emerald-600 shrink-0 mt-0.5" />
                         ) : (
-                          <XCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
+                          <XCircle className="h-5.5 w-5.5 text-red-600 shrink-0 mt-0.5" />
                         )}
                         <div>
-                          <p className="font-bold">{isCorrect ? "Đúng rồi! Tuyệt vời." : "Chưa chính xác!"}</p>
-                          <p className="text-[11px] text-gray-600 mt-1">{quiz.explanation}</p>
+                          <p className="font-bold text-sm sm:text-base">{isCorrect ? "Đúng rồi! Tuyệt vời." : "Chưa chính xác!"}</p>
+                          <p className="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">{quiz.explanation}</p>
                         </div>
                       </div>
                     )}
@@ -477,7 +477,7 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
                   <span>Trợ Lý AI Coach</span>
                   <span className="text-[9px] bg-amber-500 text-white px-1.5 py-0.5 rounded font-mono font-bold animate-pulse">GEMINI 3.5</span>
                 </h3>
-                <p className="text-[10px] text-amber-200 font-sans font-medium">Hỗ trợ học tập, dọn phòng, pha chế, nấu ăn, du lịch...</p>
+                <p className="text-xs text-amber-200 font-sans font-medium">Hỗ trợ học tập, dọn phòng, pha chế, nấu ăn, du lịch...</p>
               </div>
             </div>
 
@@ -490,7 +490,7 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
                     key={index}
                     className={`flex ${isModel ? "justify-start" : "justify-end"} animate-fadeIn`}
                   >
-                    <div className={`max-w-[85%] rounded-2xl p-4 text-xs leading-relaxed shadow-sm ${
+                    <div className={`max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed shadow-sm ${
                       isModel
                         ? "bg-white text-gray-800 border border-gray-100"
                         : "bg-[#003a5a] text-white font-sans"
@@ -501,7 +501,7 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
                       </div>
                       
                       {msg.simulated && (
-                        <div className="mt-2 pt-1.5 border-t border-gray-100 flex items-center gap-1 text-[9px] text-[#7a5900] font-mono font-bold">
+                        <div className="mt-2 pt-1.5 border-t border-gray-100 flex items-center gap-1 text-[11px] text-[#7a5900] font-mono font-bold">
                           <span className="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
                           <span>Hệ thống phản hồi mô phỏng của STHC</span>
                         </div>
@@ -513,7 +513,7 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
               
               {isSending && (
                 <div className="flex justify-start animate-pulse">
-                  <div className="bg-white rounded-2xl p-4 text-xs text-gray-400 border border-gray-100 flex items-center gap-2">
+                  <div className="bg-white rounded-2xl p-4 text-sm text-gray-400 border border-gray-100 flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: '0ms' }}></span>
                     <span className="h-2 w-2 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: '150ms' }}></span>
                     <span className="h-2 w-2 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: '300ms' }}></span>
@@ -531,7 +531,7 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
                 <button
                   key={idx}
                   onClick={() => handleSendMessage(s)}
-                  className="bg-gray-100 hover:bg-amber-50 hover:text-[#7a5900] hover:border-amber-200 border border-gray-200/50 text-gray-600 text-[10px] font-semibold px-2.5 py-1.5 rounded-xl transition cursor-pointer"
+                  className="bg-gray-100 hover:bg-amber-50 hover:text-[#7a5900] hover:border-amber-200 border border-gray-200/50 text-gray-600 text-xs font-semibold px-2.5 py-1.5 rounded-xl transition cursor-pointer"
                 >
                   {s}
                 </button>
@@ -548,7 +548,7 @@ export default function StudentPortal({ initialCourseId }: StudentPortalProps) {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleSendMessage(chatInput);
                 }}
-                className="flex-1 bg-gray-50 border border-gray-200/80 rounded-xl px-4 py-2.5 text-xs text-gray-800 outline-none focus:border-[#7a5900] focus:bg-white"
+                className="flex-1 bg-gray-50 border border-gray-200/80 rounded-xl px-4 py-2.5 text-sm text-gray-800 outline-none focus:border-[#7a5900] focus:bg-white"
               />
               <button
                 onClick={() => handleSendMessage(chatInput)}

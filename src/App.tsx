@@ -107,10 +107,10 @@ export default function App() {
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8" id="courses-section">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="space-y-2">
-                  <h2 className="font-sans font-extrabold text-2xl sm:text-3xl text-[#003a5a]">
+                  <h2 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#003a5a]">
                     Chương Trình Đào Tạo Tiêu Biểu
                   </h2>
-                  <p className="text-gray-500 text-sm max-w-2xl">
+                  <p className="text-gray-600 text-sm sm:text-base max-w-2xl leading-relaxed">
                     Xét tuyển trực tiếp - Cam kết việc làm 100% tại hệ thống nhà sạn, khu nghỉ dưỡng, du thuyền của tập đoàn Saigontourist Group.
                   </p>
                 </div>
@@ -120,7 +120,7 @@ export default function App() {
                     setCategoryFilter('all');
                     setActiveTab('courses');
                   }}
-                  className="text-sm font-extrabold text-[#7a5900] hover:text-[#5e4400] flex items-center gap-1.5 transition cursor-pointer"
+                  className="text-sm sm:text-base font-extrabold text-[#7a5900] hover:text-[#5e4400] flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <span>Xem tất cả khóa học</span>
                   <span>➜</span>
@@ -148,75 +148,75 @@ export default function App() {
                   {/* Left Column: Career Pathways roadmap */}
                   <div className="lg:col-span-6 space-y-6">
                     <div className="space-y-2">
-                      <span className="text-[#7a5900] text-[11px] font-bold uppercase tracking-wider font-mono bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200">
+                      <span className="text-[#7a5900] text-xs font-bold uppercase tracking-wider font-mono bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200">
                         Định hướng tương lai
                       </span>
-                      <h2 className="font-sans font-extrabold text-2xl sm:text-3xl text-[#003a5a]">
+                      <h2 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#003a5a]">
                         Tư Vấn Lộ Trình Nghề Nghiệp
                       </h2>
-                      <p className="text-gray-500 text-sm leading-relaxed">
+                      <p className="text-gray-600 text-base leading-relaxed">
                         Đừng chỉ đi tìm một công việc đơn thuần, hãy cùng STHC định vị một sự nghiệp vững vàng. Với sự đồng hành tư vấn của các chuyên gia hàng đầu trong ngành Hospitality, bạn sẽ nhận được lộ trình thăng tiến rõ ràng, phù hợp nhất với năng lực và đam mê của bản thân.
                       </p>
                     </div>
 
                     {/* Interactive career progression vertical list */}
-                    <div className="space-y-5 border-l-2 border-amber-400/40 pl-5 ml-2 relative">
+                    <div className="space-y-6 border-l-2 border-amber-400/40 pl-5 ml-2 relative">
                       
                       {/* Milestone 1 */}
-                      <div className="relative space-y-1">
+                      <div className="relative space-y-1.5">
                         <div className="absolute -left-[29px] top-1 bg-amber-500 h-4 w-4 rounded-full border-4 border-white shadow-sm"></div>
-                        <h4 className="font-bold text-sm text-gray-800 flex flex-wrap items-center gap-2">
+                        <h4 className="font-extrabold text-base text-gray-900 flex flex-wrap items-center gap-2">
                           <span>Khởi đầu (0 - 1 năm): Thực tập sinh / Nghiệp vụ viên</span>
-                          <span className="text-[9px] bg-amber-100 text-[#7a5900] font-mono font-bold px-1.5 py-0.5 rounded uppercase">Học nghề</span>
+                          <span className="text-xs bg-amber-100 text-[#7a5900] font-mono font-bold px-2 py-0.5 rounded uppercase">Học nghề</span>
                         </h4>
-                        <p className="text-xs text-gray-500 leading-relaxed">
+                        <p className="text-sm text-gray-600 leading-relaxed">
                           Thực hành chiếm 90% thời lượng học tập tại giảng đường mô phỏng tiêu chuẩn khách sạn 5 sao của STHC và bắt đầu cọ xát thực tế tại các đối tác thuộc hệ thống Saigontourist Group.
                         </p>
                       </div>
 
                       {/* Milestone 2 */}
-                      <div className="relative space-y-1">
+                      <div className="relative space-y-1.5">
                         <div className="absolute -left-[29px] top-1 bg-indigo-600 h-4 w-4 rounded-full border-4 border-white shadow-sm"></div>
-                        <h4 className="font-bold text-sm text-gray-800 flex flex-wrap items-center gap-2">
+                        <h4 className="font-extrabold text-base text-gray-900 flex flex-wrap items-center gap-2">
                           <span>Bứt phá (2 - 3 năm): Tổ trưởng / Giám sát bộ phận</span>
-                          <span className="text-[9px] bg-indigo-100 text-indigo-700 font-mono font-bold px-1.5 py-0.5 rounded uppercase">Giám sát</span>
+                          <span className="text-xs bg-indigo-100 text-indigo-700 font-mono font-bold px-2 py-0.5 rounded uppercase">Giám sát</span>
                         </h4>
-                        <p className="text-xs text-gray-500 leading-relaxed">
+                        <p className="text-sm text-gray-600 leading-relaxed">
                           Sở hữu chứng chỉ tiêu chuẩn quốc gia & VTOS quốc tế. Bạn đảm nhiệm các vị trí giám sát lễ tân, giám sát buồng phòng, giám sát bar hoặc tổ trưởng bếp phụ trách nhóm.
                         </p>
                       </div>
 
                       {/* Milestone 3 */}
-                      <div className="relative space-y-1">
+                      <div className="relative space-y-1.5">
                         <div className="absolute -left-[29px] top-1 bg-emerald-500 h-4 w-4 rounded-full border-4 border-white shadow-sm"></div>
-                        <h4 className="font-bold text-sm text-gray-800 flex flex-wrap items-center gap-2">
+                        <h4 className="font-extrabold text-base text-gray-900 flex flex-wrap items-center gap-2">
                           <span>Thành tựu (4 - 5 năm): Trưởng bộ phận điều hành</span>
-                          <span className="text-[9px] bg-emerald-100 text-emerald-800 font-mono font-bold px-1.5 py-0.5 rounded uppercase">Quản lý trung cấp</span>
+                          <span className="text-xs bg-emerald-100 text-emerald-800 font-mono font-bold px-2 py-0.5 rounded uppercase">Quản lý trung cấp</span>
                         </h4>
-                        <p className="text-xs text-gray-500 leading-relaxed">
+                        <p className="text-sm text-gray-600 leading-relaxed">
                           Điều phối toàn diện ca làm việc, kiểm soát ngân sách vận hành, quản trị chất lượng dịch vụ và đào tạo nhân lực tại các chuỗi thương hiệu lớn.
                         </p>
                       </div>
 
                       {/* Milestone 4 */}
-                      <div className="relative space-y-1">
+                      <div className="relative space-y-1.5">
                         <div className="absolute -left-[29px] top-1 bg-rose-500 h-4 w-4 rounded-full border-4 border-white shadow-sm"></div>
-                        <h4 className="font-bold text-sm text-gray-800 flex flex-wrap items-center gap-2">
+                        <h4 className="font-extrabold text-base text-gray-900 flex flex-wrap items-center gap-2">
                           <span>Đỉnh cao (5+ năm): Giám đốc / Tổng Quản Lý (GM)</span>
-                          <span className="text-[9px] bg-rose-100 text-rose-700 font-mono font-bold px-1.5 py-0.5 rounded uppercase">Quản trị cấp cao</span>
+                          <span className="text-xs bg-rose-100 text-rose-700 font-mono font-bold px-2 py-0.5 rounded uppercase">Quản trị cấp cao</span>
                         </h4>
-                        <p className="text-xs text-gray-500 leading-relaxed">
+                        <p className="text-sm text-gray-600 leading-relaxed">
                           Chịu trách nhiệm về doanh thu, định hướng kinh doanh chiến lược và đại diện pháp lý cho các tập đoàn nghỉ dưỡng hoặc khách sạn cao cấp quốc tế.
                         </p>
                       </div>
 
                     </div>
 
-                    <div className="bg-[#f0f9ff] border border-blue-100 rounded-2xl p-4 flex gap-3 items-start">
-                      <Users className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
+                    <div className="bg-[#f0f9ff] border border-blue-100 rounded-2xl p-5 flex gap-3 items-start">
+                      <Users className="h-5.5 w-5.5 text-blue-600 shrink-0 mt-0.5" />
                       <div className="space-y-1">
-                        <h5 className="text-xs font-bold text-blue-950">Bảo chứng đầu ra từ Saigontourist Group</h5>
-                        <p className="text-[11px] text-blue-700 leading-relaxed">
+                        <h5 className="text-sm font-bold text-blue-950">Bảo chứng đầu ra từ Saigontourist Group</h5>
+                        <p className="text-xs sm:text-sm text-blue-800 leading-relaxed">
                           Toàn bộ học viên vượt qua kỳ thi tốt nghiệp được giới thiệu việc làm 100% tại hệ thống nhà hàng, khu du lịch nghỉ dưỡng cao cấp trực thuộc tập đoàn Saigontourist Group.
                         </p>
                       </div>
@@ -243,14 +243,14 @@ export default function App() {
                       >
                         <div className="space-y-1">
                           <h3 className="font-sans font-extrabold text-lg sm:text-xl text-amber-200">Đăng Ký Tư Vấn Tuyển Sinh</h3>
-                          <p className="text-gray-300 text-xs">Vui lòng nhập thông tin của bạn bên dưới. Cố vấn học thuật sẽ gọi lại định hướng lộ trình học tập miễn phí cho bạn.</p>
+                          <p className="text-gray-300 text-sm">Vui lòng nhập thông tin của bạn bên dưới. Cố vấn học thuật sẽ gọi lại định hướng lộ trình học tập miễn phí cho bạn.</p>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           
                           {/* Full Name */}
                           <div className="space-y-1">
-                            <label htmlFor="consult-name" className="text-[10px] font-bold tracking-wider text-gray-300 uppercase">Họ và tên *</label>
+                            <label htmlFor="consult-name" className="text-xs font-bold tracking-wider text-gray-300 uppercase">Họ và tên *</label>
                             <input
                               id="consult-name"
                               type="text"
@@ -258,13 +258,13 @@ export default function App() {
                               value={consultName}
                               onChange={(e) => setConsultName(e.target.value)}
                               placeholder="VD: Nguyễn Văn A"
-                              className="w-full bg-white/10 border border-white/10 focus:border-amber-400 focus:bg-white/15 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-400 focus:outline-none transition"
+                              className="w-full bg-white/10 border border-white/10 focus:border-amber-400 focus:bg-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-400 focus:outline-none transition"
                             />
                           </div>
 
                           {/* Phone Number */}
                           <div className="space-y-1">
-                            <label htmlFor="consult-phone" className="text-[10px] font-bold tracking-wider text-gray-300 uppercase">Số điện thoại *</label>
+                            <label htmlFor="consult-phone" className="text-xs font-bold tracking-wider text-gray-300 uppercase">Số điện thoại *</label>
                             <input
                               id="consult-phone"
                               type="tel"
@@ -272,7 +272,7 @@ export default function App() {
                               value={consultPhone}
                               onChange={(e) => setConsultPhone(e.target.value)}
                               placeholder="VD: 090xxxxxxx"
-                              className="w-full bg-white/10 border border-white/10 focus:border-amber-400 focus:bg-white/15 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-400 focus:outline-none transition"
+                              className="w-full bg-white/10 border border-white/10 focus:border-amber-400 focus:bg-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-400 focus:outline-none transition"
                             />
                           </div>
 
@@ -282,25 +282,25 @@ export default function App() {
                           
                           {/* Email address */}
                           <div className="space-y-1">
-                            <label htmlFor="consult-email" className="text-[10px] font-bold tracking-wider text-gray-300 uppercase">Địa chỉ Email</label>
+                            <label htmlFor="consult-email" className="text-xs font-bold tracking-wider text-gray-300 uppercase">Địa chỉ Email</label>
                             <input
                               id="consult-email"
                               type="email"
                               value={consultEmail}
                               onChange={(e) => setConsultEmail(e.target.value)}
                               placeholder="VD: email@gmail.com"
-                              className="w-full bg-white/10 border border-white/10 focus:border-amber-400 focus:bg-white/15 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-400 focus:outline-none transition"
+                              className="w-full bg-white/10 border border-white/10 focus:border-amber-400 focus:bg-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-400 focus:outline-none transition"
                             />
                           </div>
 
                           {/* Desired major dropdown */}
                           <div className="space-y-1">
-                            <label htmlFor="consult-major" className="text-[10px] font-bold tracking-wider text-gray-300 uppercase">Khóa học quan tâm *</label>
+                            <label htmlFor="consult-major" className="text-xs font-bold tracking-wider text-gray-300 uppercase">Khóa học quan tâm *</label>
                             <select
                               id="consult-major"
                               value={consultMajor}
                               onChange={(e) => setConsultMajor(e.target.value)}
-                              className="w-full bg-[#001c2d] border border-white/10 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none cursor-pointer"
+                              className="w-full bg-[#001c2d] border border-white/10 focus:border-amber-400 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none cursor-pointer"
                             >
                               {COURSES.map((course) => (
                                 <option key={course.id} value={course.id}>
@@ -314,27 +314,27 @@ export default function App() {
 
                         {/* Extra notes / questions */}
                         <div className="space-y-1">
-                          <label htmlFor="consult-notes" className="text-[10px] font-bold tracking-wider text-gray-300 uppercase">Câu hỏi hoặc yêu cầu hỗ trợ thêm</label>
+                          <label htmlFor="consult-notes" className="text-xs font-bold tracking-wider text-gray-300 uppercase">Câu hỏi hoặc yêu cầu hỗ trợ thêm</label>
                           <textarea
                             id="consult-notes"
                             rows={2}
                             value={consultNotes}
                             onChange={(e) => setConsultNotes(e.target.value)}
                             placeholder="Nhập nội dung bạn muốn thắc mắc tại đây..."
-                            className="w-full bg-white/10 border border-white/10 focus:border-amber-400 focus:bg-white/15 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-400 focus:outline-none transition resize-none"
+                            className="w-full bg-white/10 border border-white/10 focus:border-amber-400 focus:bg-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-400 focus:outline-none transition resize-none"
                           ></textarea>
                         </div>
 
                         {/* Submit button */}
                         <button
                           type="submit"
-                          className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-sans font-extrabold text-xs py-3 px-6 rounded-xl transition duration-300 shadow-md hover:shadow-amber-500/20 transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                          className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-sans font-extrabold text-sm py-3 px-6 rounded-xl transition duration-300 shadow-md hover:shadow-amber-500/20 transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
                         >
                           <Sparkles className="h-4 w-4 text-amber-950" />
                           <span>GỬI ĐĂNG KÝ TƯ VẤN MIỄN PHÍ</span>
                         </button>
 
-                        <p className="text-[9px] text-gray-400 text-center leading-relaxed italic">
+                        <p className="text-[11px] text-gray-300 text-center leading-relaxed italic">
                           * STHC cam kết bảo mật tuyệt đối 100% dữ liệu đăng ký theo tiêu chuẩn bảo vệ bí mật thông tin học viên của trường.
                         </p>
                       </form>

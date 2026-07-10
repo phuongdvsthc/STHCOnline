@@ -69,22 +69,22 @@ export default function CourseDetail({ course, onBack, onStartLearning }: Course
               {course.title}
             </h1>
 
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+            <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
               {course.description}
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-gray-100">
               <div>
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Mã chương trình</p>
-                <p className="text-sm font-extrabold text-gray-800">{course.code}</p>
+                <p className="text-[11px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider">Mã chương trình</p>
+                <p className="text-sm sm:text-base font-extrabold text-gray-800">{course.code}</p>
               </div>
               <div>
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Thời gian đào tạo</p>
-                <p className="text-sm font-extrabold text-gray-800">{course.duration}</p>
+                <p className="text-[11px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider">Thời gian đào tạo</p>
+                <p className="text-sm sm:text-base font-extrabold text-gray-800">{course.duration}</p>
               </div>
               <div>
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Trình độ chứng chỉ</p>
-                <p className="text-sm font-extrabold text-gray-800">{course.level}</p>
+                <p className="text-[11px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider">Trình độ chứng chỉ</p>
+                <p className="text-sm sm:text-base font-extrabold text-gray-800">{course.level}</p>
               </div>
             </div>
           </div>
@@ -93,16 +93,16 @@ export default function CourseDetail({ course, onBack, onStartLearning }: Course
           <div className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-sm space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
               <div className="space-y-1">
-                <span className="bg-rose-50 text-rose-600 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                <span className="bg-rose-50 text-rose-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                   Trải nghiệm trực quan
                 </span>
-                <h2 className="font-sans font-extrabold text-lg sm:text-xl text-[#003a5a] flex items-center gap-2">
+                <h2 className="font-sans font-extrabold text-xl sm:text-2xl text-[#003a5a] flex items-center gap-2">
                   <span>Học Thử Tương Tác (Video Demo)</span>
                 </h2>
               </div>
               <span className="text-xs font-semibold text-gray-400">Độ phân giải HD</span>
             </div>
-            <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
               Dưới đây là bài học thực hành mẫu được số hóa trực quan từ giáo trình đào tạo chuẩn VTOS tại STHC. Hãy xem để trải nghiệm chất lượng học trực tuyến vượt trội của chúng tôi.
             </p>
             <div className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-md border border-gray-100 bg-black">
@@ -144,14 +144,14 @@ export default function CourseDetail({ course, onBack, onStartLearning }: Course
                   </div>
 
                   <div className="p-5 space-y-4">
-                    <p className="text-gray-500 text-xs leading-relaxed">{mod.description}</p>
+                    <p className="text-gray-600 text-sm leading-relaxed">{mod.description}</p>
                     
                     {/* Lessons list */}
                     <div className="space-y-2">
-                      <p className="text-xs font-bold text-gray-700 uppercase tracking-wider">Các bài thực hành trọng tâm:</p>
+                      <p className="text-sm font-bold text-gray-800 uppercase tracking-wider">Các bài thực hành trọng tâm:</p>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {mod.lessons.map((lesson, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-xs text-gray-600">
+                          <li key={idx} className="flex items-start gap-2 text-sm text-gray-700">
                             <span className="h-1.5 w-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
                             <span>{lesson}</span>
                           </li>
@@ -173,7 +173,7 @@ export default function CourseDetail({ course, onBack, onStartLearning }: Course
               </h3>
               <ul className="space-y-2">
                 {course.skillsGained.map((skill, index) => (
-                  <li key={index} className="flex items-start gap-2 text-xs text-gray-600 leading-relaxed">
+                  <li key={index} className="flex items-start gap-2 text-sm text-gray-700 leading-relaxed">
                     <span className="text-emerald-500 font-bold shrink-0">✓</span>
                     <span>{skill}</span>
                   </li>
@@ -188,7 +188,7 @@ export default function CourseDetail({ course, onBack, onStartLearning }: Course
               </h3>
               <ul className="space-y-2">
                 {course.careerOpportunities.map((career, index) => (
-                  <li key={index} className="flex items-start gap-2 text-xs text-gray-600 leading-relaxed">
+                  <li key={index} className="flex items-start gap-2 text-sm text-gray-700 leading-relaxed">
                     <span className="text-[#7a5900] font-bold shrink-0">▸</span>
                     <span>{career}</span>
                   </li>
