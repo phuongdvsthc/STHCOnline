@@ -1,6 +1,273 @@
 import React, { useState } from "react";
 import { Course } from "../data";
-import { ArrowLeft, Clock, GraduationCap, Award, BookOpen, User, Phone, Mail, FileText, CheckCircle2, Calendar, Sparkles } from "lucide-react";
+import { ArrowLeft, Clock, GraduationCap, Award, BookOpen, User, Phone, Mail, FileText, CheckCircle2, Calendar, Sparkles, Video, Image as ImageIcon } from "lucide-react";
+
+const COURSE_GALLERY: Record<string, Array<{ url: string; caption: string; type: "online" | "product" }>> = {
+  "thuyet-minh-vien-tai-diem": [
+    {
+      url: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800",
+      caption: "Buổi thảo luận nhóm trực tuyến qua Zoom về kịch bản giới thiệu danh lam thắng cảnh",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=800",
+      caption: "Học viên thực hành thuyết trình trực tiếp và nhận đánh giá từ giảng viên chuyên gia",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm hướng dẫn thực tế tại địa điểm di tích lịch sử do học viên thực hiện",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=800",
+      caption: "Ứng dụng thiết bị thuyết minh không dây hiện đại trong các buổi dẫn tour ảo",
+      type: "product"
+    }
+  ],
+  "nghiep-vu-nha-hang": [
+    {
+      url: "https://images.unsplash.com/photo-1515182549455-02b41a86975a?auto=format&fit=crop&q=80&w=800",
+      caption: "Lớp học lý thuyết phục vụ nhà hàng qua Zoom - Thầy cô giảng giải quy trình set up bàn tiệc",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800",
+      caption: "Kỹ thuật rót rượu vang trắng chuẩn xác được mô phỏng chi tiết trong video bài học",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm thực tế: Bàn tiệc Âu sang trọng được học viên tự tay setup chuẩn VTOS",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800",
+      caption: "Mẫu gấp khăn ăn Napkin nghệ thuật hình hoa sen đạt điểm tối đa của học viên",
+      type: "product"
+    }
+  ],
+  "nghiep-vu-tiep-tan": [
+    {
+      url: "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&q=80&w=800",
+      caption: "Giao diện phần mềm PMS ảo và lớp Zoom hướng dẫn quy trình check-in từ giảng viên",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=800",
+      caption: "Tác phong chuẩn mực của học viên trong buổi thi vấn đáp tình huống tiền sảnh",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800",
+      caption: "Quầy lễ tân mô phỏng 5 sao tại STHC - Nơi học viên thực hành nghiệp vụ đón khách",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80&w=800",
+      caption: "Chào đón khách với tác phong chuyên nghiệp chuẩn ngành hospitality",
+      type: "product"
+    }
+  ],
+  "nghiep-vu-buong-phong": [
+    {
+      url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800",
+      caption: "Video call Zoom hướng dẫn học viên cách dọn và sắp xếp phòng ngủ tiêu chuẩn",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm thực tế: Giường ngủ phòng Deluxe được trải ga giường góc 45 độ phẳng tuyệt đối",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=800",
+      caption: "Setup khay amenities và xếp khăn thiên nga sáng tạo do học viên dọn dẹp thực tế",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=80&w=800",
+      caption: "Kiểm tra và bày biện tủ lạnh Minibar sang trọng đúng sơ đồ lưu kho",
+      type: "product"
+    }
+  ],
+  "bep-chay": [
+    {
+      url: "https://images.unsplash.com/photo-1543269664-76bc3997d9ea?auto=format&fit=crop&q=80&w=800",
+      caption: "Buổi livestream qua Zoom: Bếp trưởng hướng dẫn chi tiết cách cân bằng dinh dưỡng thực vật",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm: Đĩa salad nấm đùi gà áp chảo xốt mè rang bài trí tinh tế phong cách Fine Dining",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=800",
+      caption: "Bát súp rau củ thanh mát ninh chậm giữ trọn vitamin tự nhiên do học viên tự nấu",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&q=80&w=800",
+      caption: "Nguyên liệu rau củ quả hữu cơ cao cấp được chuẩn bị tỉ mỉ trước giờ học",
+      type: "product"
+    }
+  ],
+  "dim-sum": [
+    {
+      url: "https://images.unsplash.com/photo-1525610553991-2bede1a236e2?auto=format&fit=crop&q=80&w=800",
+      caption: "Livestream lớp học qua Zoom: Cận cảnh đôi bàn tay thợ cả hướng dẫn xếp nếp há cảo",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm thực tế: Xửng hấp há cảo tôm pha lê với lớp vỏ trong suốt, mọng nước của học viên",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&q=80&w=800",
+      caption: "Bánh bao kim sa và bánh xếp Quảng Đông được tạo hình thủ công khéo léo",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1581184953963-d159529b5135?auto=format&fit=crop&q=80&w=800",
+      caption: "Học viên khoe thành phẩm xuất sắc sau bài kiểm tra tạo hình Dimsum",
+      type: "product"
+    }
+  ],
+  "mon-viet": [
+    {
+      url: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=800",
+      caption: "Buổi sửa bài trực tuyến qua Zoom: Bếp trưởng nhận xét cách lọc nước dùng và trình bày của từng học viên",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1583096114844-06ce5a5f2171?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm thực tế: Bát phở bò gia truyền nước dùng trong veo, dậy mùi thảo mộc thơm nức",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&q=80&w=800",
+      caption: "Mẹt bún chả Hà Nội nướng xém cạnh vàng óng ả rực rỡ của học viên chuẩn bị dự thi",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800",
+      caption: "Đĩa gỏi cuốn tôm thịt được bày biện đẹp mắt kèm nước chấm xốt tương đậu phộng",
+      type: "product"
+    }
+  ],
+  "mon-as": [
+    {
+      url: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=800",
+      caption: "Thầy hướng dẫn kỹ thuật múa chảo lửa Wok Hei sống động qua livestream camera kép góc rộng",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm thực tế: Đĩa Sushi và Sashimi cá hồi tươi ngon được trình bày chuẩn phong cách Nhật",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&q=80&w=800",
+      caption: "Bát súp Tom Yum hải sản chua cay chuẩn Thái do học viên tự tay pha chế xốt nền",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1582450871972-ab5ca641643d?auto=format&fit=crop&q=80&w=800",
+      caption: "Mẻ kim chi cải thảo muối giòn tươi đỏ màu ớt Hàn Quốc lên men hoàn hảo",
+      type: "product"
+    }
+  ],
+  "mon-au": [
+    {
+      url: "https://images.unsplash.com/photo-1507048680654-3682de057002?auto=format&fit=crop&q=80&w=800",
+      caption: "Giảng viên hướng dẫn kỹ thuật kiểm soát nhiệt độ lò và độ chín của bít tết qua Zoom",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm thực tế: Ribeye Steak mọng nước chín Medium Rare rưới xốt vang đỏ đậm đà",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=80&w=800",
+      caption: "Đĩa Pasta Bolognese thủ công từ khâu cán bột đến xốt bò bằm chuẩn Ý",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&q=80&w=800",
+      caption: "Nghệ thuật Plating - Đĩa tráng miệng hiện đại được học viên trang trí tinh xảo",
+      type: "product"
+    }
+  ],
+  "tra-sua-sinh-to": [
+    {
+      url: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&q=80&w=800",
+      caption: "Lớp học Zoom hướng dẫn kỹ thuật ủ trà nền đúng nhiệt độ tránh bị đắng chát",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1517335476893-d1b4149654fc?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm thực tế: Ly trà sữa trân châu hoàng kim béo ngậy phủ kem cheese muối biển",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&q=80&w=800",
+      caption: "Ly trà nhài đác thơm dâu tây phân tầng rực rỡ nhiệt đới tươi mát của học viên",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1553530979-7ee52a2670c4?auto=format&fit=crop&q=80&w=800",
+      caption: "Sinh tố xoài bơ layer phân tầng sắc nét tuyệt đẹp của lớp học xu hướng mới",
+      type: "product"
+    }
+  ],
+  "cafe-nghe-thuat": [
+    {
+      url: "https://images.unsplash.com/photo-1534433290974-9f35d13ee53f?auto=format&fit=crop&q=80&w=800",
+      caption: "Camera góc đứng truyền hình trực tiếp kỹ thuật đánh sữa Microfoam qua Zoom",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=800",
+      caption: "Sản phẩm thực tế: Tách Cappuccino tạo hình Rosetta điêu luyện đạt chuẩn barista quốc tế",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=800",
+      caption: "Ly Espresso chiết xuất chuẩn tỷ lệ 1:2 với lớp bọt Crema dầy dặn vàng óng",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=80&w=800",
+      caption: "Tách Latte hình Tulip đối xứng hoàn hảo trong buổi thi tốt nghiệp của học viên",
+      type: "product"
+    }
+  ],
+  "ky-nang-giao-tiep": [
+    {
+      url: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800",
+      caption: "Buổi thực hành đóng vai (Role-play) xử lý tình huống khẩn cấp qua Zoom với giảng viên nước ngoài",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=800",
+      caption: "Nhóm học viên tự tin thảo luận bài tập nhóm và luyện phản xạ giao tiếp tiếng Anh",
+      type: "online"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=800",
+      caption: "Tác phong chuyên nghiệp, nụ cười thân thiện và giao tiếp tự tin chuẩn hospitality",
+      type: "product"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=800",
+      caption: "Học viên thuyết trình tự tin trước đám đông bằng tiếng Anh chuyên ngành du lịch",
+      type: "product"
+    }
+  ]
+};
 
 interface CourseDetailProps {
   course: Course;
@@ -18,6 +285,9 @@ export default function CourseDetail({ course, onBack, onStartLearning }: Course
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  
+  const [activeGalleryTab, setActiveGalleryTab] = useState<'all' | 'online' | 'product'>('all');
+  const [selectedGalleryImg, setSelectedGalleryImg] = useState<{ url: string; caption: string } | null>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -122,6 +392,115 @@ export default function CourseDetail({ course, onBack, onStartLearning }: Course
               )}
             </div>
           </div>
+
+          {/* Gallery: Course Images & Live Zoom Outcomes */}
+          {(() => {
+            const galleryItems = COURSE_GALLERY[course.id] || [];
+            const filteredGalleryItems = galleryItems.filter(item => {
+              if (activeGalleryTab === 'all') return true;
+              return item.type === activeGalleryTab;
+            });
+
+            if (galleryItems.length === 0) return null;
+
+            return (
+              <div id="course-gallery-section" className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-sm space-y-6">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-100 pb-4">
+                  <div className="space-y-1">
+                    <span className="bg-amber-50 text-[#7a5900] border border-amber-200 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider font-mono">
+                      Hình ảnh trực quan
+                    </span>
+                    <h2 className="font-sans font-extrabold text-xl sm:text-2xl text-[#003a5a] flex items-center gap-2 mt-2">
+                      <ImageIcon className="h-5.5 w-5.5 text-[#7a5900]" />
+                      <span>Hình Ảnh Khóa Học &amp; Thành Phẩm Thực Tế</span>
+                    </h2>
+                    <p className="text-gray-600 text-sm leading-relaxed max-w-xl">
+                      Mô tả trực quan lớp học trực tuyến qua Zoom kết hợp với các sản phẩm, thành phẩm thực tế xuất sắc do chính tay học viên hoàn thành chuẩn VTOS.
+                    </p>
+                  </div>
+
+                  {/* Filter Tabs */}
+                  <div className="flex bg-gray-100 p-1 rounded-xl w-fit shrink-0 border border-gray-200/50">
+                    <button
+                      type="button"
+                      onClick={() => setActiveGalleryTab('all')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                        activeGalleryTab === 'all'
+                          ? 'bg-white text-[#003a5a] shadow-sm'
+                          : 'text-gray-500 hover:text-gray-900'
+                      }`}
+                    >
+                      Tất cả
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveGalleryTab('online')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
+                        activeGalleryTab === 'online'
+                          ? 'bg-white text-[#003a5a] shadow-sm'
+                          : 'text-gray-500 hover:text-gray-900'
+                      }`}
+                    >
+                      <Video className="h-3.5 w-3.5" />
+                      <span>Lớp học Zoom</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveGalleryTab('product')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
+                        activeGalleryTab === 'product'
+                          ? 'bg-white text-[#003a5a] shadow-sm'
+                          : 'text-gray-500 hover:text-gray-900'
+                      }`}
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span>Thành phẩm</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Grid Layout of filtered images */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {filteredGalleryItems.map((item, index) => (
+                    <div
+                      key={index}
+                      onClick={() => setSelectedGalleryImg(item)}
+                      className="group relative bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm cursor-pointer hover:shadow-md hover:border-amber-400/40 transition duration-300 flex flex-col"
+                    >
+                      {/* Image frame */}
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                        <img
+                          src={item.url}
+                          alt={item.caption}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                        />
+                        {/* Dark gradient mask on bottom */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        
+                        {/* Badge in top left */}
+                        <span className={`absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider shadow-sm ${
+                          item.type === 'online'
+                            ? 'bg-[#003a5a] text-white'
+                            : 'bg-amber-400 text-slate-950'
+                        }`}>
+                          {item.type === 'online' ? 'Lớp học Zoom' : 'Thành phẩm'}
+                        </span>
+                      </div>
+
+                      {/* Caption bar */}
+                      <div className="p-4 bg-white border-t border-gray-50 flex-1 flex items-start gap-2.5">
+                        <div className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></div>
+                        <p className="text-gray-700 text-xs sm:text-sm font-semibold leading-relaxed">
+                          {item.caption}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Curriculum / Syllabus Modules */}
           <div className="space-y-4">
@@ -348,6 +727,52 @@ export default function CourseDetail({ course, onBack, onStartLearning }: Course
         </div>
 
       </div>
+
+      {/* Lightbox Modal for Gallery Images */}
+      {selectedGalleryImg && (
+        <div
+          className="fixed inset-0 bg-black/85 flex items-center justify-center z-50 p-4 cursor-zoom-out"
+          onClick={() => setSelectedGalleryImg(null)}
+        >
+          <div
+            className="relative bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-gray-100 cursor-default animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close button */}
+            <button
+              onClick={() => setSelectedGalleryImg(null)}
+              className="absolute top-4 right-4 bg-black/60 hover:bg-black text-white rounded-full p-2.5 transition cursor-pointer z-10"
+              aria-label="Đóng"
+            >
+              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <div className="relative aspect-[4/3] bg-black">
+              <img
+                src={selectedGalleryImg.url}
+                alt={selectedGalleryImg.caption}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
+            </div>
+
+            <div className="p-5 bg-white border-t border-gray-100 flex items-start gap-3">
+              <span className={`px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 ${
+                selectedGalleryImg.type === 'online'
+                  ? 'bg-[#003a5a]/10 text-[#003a5a]'
+                  : 'bg-amber-100 text-[#7a5900]'
+              }`}>
+                {selectedGalleryImg.type === 'online' ? 'Lớp học Zoom' : 'Thành phẩm'}
+              </span>
+              <p className="text-gray-800 text-sm sm:text-base font-extrabold leading-relaxed">
+                {selectedGalleryImg.caption}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );
